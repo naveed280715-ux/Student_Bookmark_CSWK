@@ -1,7 +1,2 @@
-twstdhdhgfh
-<<<<<<< Updated upstream
 xx:good
-bbbbb
-=======
 
->>>>>>> Stashed changes
