@@ -33,6 +33,7 @@
     <h1>Student Resource Hub</h1>
     <p class="lead">Web dev tools, docs and cheat sheets — shared by students.</p>
 
+    <!-- ===== SUBMIT FORM ===== -->
     <section id="submit" aria-labelledby="submit-title">
       <h2 id="submit-title">Submit a resource</h2>
 
@@ -76,10 +77,48 @@
       </form>
     </section>
 
-
+    <!-- ===== BROWSE LIST ===== -->
     <section id="browse" aria-labelledby="browse-title">
       <h2 id="browse-title">Browse resources</h2>
-      <p>The list of shared resources will go here.</p>
+
+      <!-- Category filter buttons -->
+      <div id="categoryFilters" class="d-flex flex-wrap gap-2 mb-3" role="group" aria-label="Filter by category">
+        <button type="button" class="btn btn-sm btn-dark" aria-pressed="true">All</button>
+        <button type="button" class="btn btn-sm btn-outline-dark" aria-pressed="false">HTML</button>
+        <button type="button" class="btn btn-sm btn-outline-dark" aria-pressed="false">CSS</button>
+        <button type="button" class="btn btn-sm btn-outline-dark" aria-pressed="false">JavaScript</button>
+        <button type="button" class="btn btn-sm btn-outline-dark" aria-pressed="false">PHP</button>
+        <button type="button" class="btn btn-sm btn-outline-dark" aria-pressed="false">Git &amp; GitHub</button>
+        <button type="button" class="btn btn-sm btn-outline-dark" aria-pressed="false">Accessibility</button>
+        <button type="button" class="btn btn-sm btn-outline-dark" aria-pressed="false">Design</button>
+        <button type="button" class="btn btn-sm btn-outline-dark" aria-pressed="false">Other</button>
+      </div>
+
+      <!-- Search box -->
+      <label for="search" class="visually-hidden">Search resources</label>
+      <input id="search" type="search" class="form-control mb-2" placeholder="Search resources…">
+
+      <!-- Result count (read out by screen readers) -->
+      <p id="resultCount" class="small text-body-secondary" aria-live="polite"></p>
+
+      <!-- Cards go here: JavaScript (Person 3) will fill this box -->
+      <div id="resourceList" class="row row-cols-1 row-cols-md-2 g-3">
+
+        <!-- Example card for Salma to style. JavaScript will replace it later. -->
+        <div class="col">
+          <article class="card h-100 resource-card">
+            <div class="card-body">
+              <span class="badge tag-javascript">JavaScript</span>
+              <h3 class="h5 card-title mt-2">
+                <a href="https://developer.mozilla.org/" target="_blank" rel="noopener noreferrer" class="stretched-link">MDN Web Docs</a>
+              </h3>
+              <p class="small text-body-secondary mb-1">developer.mozilla.org</p>
+              <p class="card-text">The best reference for HTML, CSS and JavaScript.</p>
+            </div>
+          </article>
+        </div>
+
+      </div>
     </section>
   </main>
 
