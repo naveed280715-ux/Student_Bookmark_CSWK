@@ -318,3 +318,12 @@ select:focus-visible {
 		transform: none;
 	}
 }
+Copy/* Category labels on the cards */
+.tag-html          { background: #e34c26; color: #fff; }
+.tag-css           { background: #2965f1; color: #fff; }
+.tag-javascript    { background: #f0db4f; color: #000; }
+.tag-php           { background: #777bb3; color: #fff; }
+.tag-git           { background: #f05032; color: #fff; }
+.tag-accessibility { background: #1f7a4d; color: #fff; }
+.tag-design        { background: #c2185b; color: #fff; }
+.tag-other         { background: #6c757d; color: #fff; }
