@@ -1,7 +1,7 @@
 /* =========================================
    Student Resource Hub
    CW2 Web Technologies
-   Custom CSS and responsive design
+   Person 2 - CSS and Responsive Design
    ========================================= */
 
 
@@ -10,10 +10,11 @@
 :root {
 	--primary-colour: #24345b;
 	--secondary-colour: #6d5acf;
+	--hover-colour: #5140ac;
 	--background-colour: #f5f7fb;
 	--white: #ffffff;
 	--text-colour: #253247;
-	--muted-colour: #64748b;
+	--muted-colour: #526176;
 	--border-colour: #dfe5ee;
 }
 
@@ -34,8 +35,10 @@ body {
 
 /* 3. Navigation bar */
 
-.navbar {
-	background-color: var(--primary-colour);
+/* Override Bootstrap's dark background */
+
+.navbar.bg-dark {
+	background-color: var(--primary-colour) !important;
 	padding: 15px 0;
 }
 
@@ -48,18 +51,28 @@ body {
 .navbar .nav-link {
 	color: #e1e5f4;
 	font-weight: 500;
+	padding: 8px 12px;
+	border-radius: 6px;
 }
 
 .navbar .nav-link:hover,
+.navbar .nav-link:focus-visible {
+	color: var(--white);
+	background-color: rgba(255, 255, 255, 0.12);
+}
+
 .navbar-brand:hover {
 	color: var(--white);
-	text-decoration: underline;
+}
+
+.navbar-toggler {
+	border-color: rgba(255, 255, 255, 0.6);
 }
 
 
 /* 4. Main website content */
 
-main {
+main.container {
 	flex: 1;
 	max-width: 1100px;
 }
@@ -103,7 +116,8 @@ h1 {
 
 /* 7. Section headings */
 
-h2 {
+#submit-title,
+#browse-title {
 	color: var(--primary-colour);
 	font-size: 1.6rem;
 	font-weight: bold;
@@ -112,12 +126,12 @@ h2 {
 	margin-bottom: 20px;
 }
 
-section p {
-	color: var(--muted-colour);
-}
-
 
 /* 8. Form labels and input fields */
+
+#resourceForm {
+	margin-top: 20px;
+}
 
 .form-label {
 	font-weight: 600;
@@ -127,10 +141,14 @@ section p {
 
 .form-control,
 .form-select {
-	border: 1px solid var(--border-colour);
+	border: 1px solid #929eae;
 	border-radius: 8px;
 	padding: 12px;
 	font-size: 1rem;
+}
+
+.form-control::placeholder {
+	color: var(--muted-colour);
 }
 
 .form-control:focus,
@@ -140,102 +158,223 @@ section p {
 }
 
 
-/* 9. Buttons */
+/* Description textarea */
 
-.btn-primary {
-	background-color: var(--secondary-colour);
-	border-color: var(--secondary-colour);
+#description {
+	min-height: 100px;
+	resize: vertical;
+}
+
+
+/* 9. Add resource button */
+
+/* Matches btn-dark in the HTML */
+
+#resourceForm .btn-dark {
+	--bs-btn-bg: var(--secondary-colour);
+	--bs-btn-border-color: var(--secondary-colour);
+	--bs-btn-hover-bg: var(--hover-colour);
+	--bs-btn-hover-border-color: var(--hover-colour);
+	--bs-btn-active-bg: var(--hover-colour);
+	--bs-btn-active-border-color: var(--hover-colour);
+
 	color: var(--white);
-	padding: 10px 22px;
+	padding: 12px 24px;
 	border-radius: 8px;
 	font-weight: 600;
 	transition: background-color 0.2s ease;
 }
 
-.btn-primary:hover {
-	background-color: #5140ac;
-	border-color: #5140ac;
-}
 
-.btn-outline-primary {
-	color: var(--secondary-colour);
-	border-color: var(--secondary-colour);
+/* 10. Search box */
+
+#search {
+	width: 100%;
+	padding: 12px;
 	border-radius: 8px;
 }
 
-.btn-outline-primary:hover {
+#resultCount {
+	font-size: 0.9rem;
+	margin: 12px 0 16px;
+}
+
+
+/* 11. Category filter buttons */
+
+#categoryFilters {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+#categoryFilters button {
+	background-color: var(--white);
+	color: var(--hover-colour);
+	border: 1px solid var(--secondary-colour);
+	border-radius: 20px;
+	padding: 8px 15px;
+	font-weight: 500;
+	transition: background-color 0.2s ease,
+				color 0.2s ease;
+}
+
+
+/* Hover effect */
+
+#categoryFilters button:hover {
+	background-color: #ebe7ff;
+	color: var(--hover-colour);
+}
+
+
+/* Highlight the selected category */
+
+#categoryFilters button[aria-pressed="true"] {
 	background-color: var(--secondary-colour);
 	border-color: var(--secondary-colour);
 	color: var(--white);
 }
 
 
-/* 10. Resource cards */
+/* 12. Resource card layout */
 
-.card {
+#resourceList {
+	margin-top: 10px;
+}
+
+.resource-card {
 	background-color: var(--white);
 	border: 1px solid var(--border-colour);
 	border-radius: 12px;
 	height: 100%;
+	overflow-wrap: anywhere;
 	box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
 	transition: transform 0.2s ease,
 				box-shadow 0.2s ease;
 }
 
-.card:hover {
+.resource-card:hover {
 	transform: translateY(-4px);
 	box-shadow: 0 8px 18px rgba(0, 0, 0, 0.1);
 }
 
-.card-body {
+.resource-card:focus-within {
+	outline: 3px solid var(--secondary-colour);
+	outline-offset: 3px;
+}
+
+.resource-card .card-body {
 	padding: 20px;
 }
 
-.card-title {
+.resource-card .card-title {
 	color: var(--primary-colour);
 	font-weight: bold;
 	margin-bottom: 12px;
 }
 
-.card-text {
+.resource-card .card-text {
 	color: var(--muted-colour);
+	line-height: 1.6;
 	overflow-wrap: anywhere;
 }
 
 
-/* 11. Category badges */
+/* 13. Category badges */
 
-.badge {
+.resource-card .badge {
 	border-radius: 20px;
 	padding: 7px 12px;
-	font-weight: 500;
-}
-
-.category-badge {
-	background-color: #ebe7ff;
-	color: #5140ac;
+	font-size: 0.8rem;
+	font-weight: 600;
 }
 
 
-/* 12. Resource links */
+/* HTML - Orange */
 
-.card a:not(.btn) {
-	color: var(--secondary-colour);
+.tag-html {
+	background-color: #ffedd5;
+	color: #9a3412;
+}
+
+
+/* CSS - Blue */
+
+.tag-css {
+	background-color: #dbeafe;
+	color: #1e40af;
+}
+
+
+/* JavaScript - Yellow */
+
+.tag-javascript {
+	background-color: #f0db4f;
+	color: #332b00;
+}
+
+
+/* PHP - Purple */
+
+.tag-php {
+	background-color: #ede9fe;
+	color: #5b21b6;
+}
+
+
+/* Git and GitHub - Red */
+
+.tag-git {
+	background-color: #fee2e2;
+	color: #991b1b;
+}
+
+
+/* Accessibility - Green */
+
+.tag-accessibility {
+	background-color: #dcfce7;
+	color: #166534;
+}
+
+
+/* Design - Pink */
+
+.tag-design {
+	background-color: #fce7f3;
+	color: #9d174d;
+}
+
+
+/* Other - Grey */
+
+.tag-other {
+	background-color: #e5e7eb;
+	color: #374151;
+}
+
+
+/* 14. Resource links */
+
+.resource-card a {
+	color: var(--hover-colour);
 	font-weight: 600;
 	text-decoration: underline;
 	overflow-wrap: anywhere;
 }
 
-.card a:not(.btn):hover {
+.resource-card a:hover {
 	color: var(--primary-colour);
 }
 
 
-/* 13. Success and error messages */
+/* 15. Success and error messages */
 
-.alert {
+#formAlert {
 	border-radius: 8px;
-	margin-top: 15px;
+	margin: 15px 0;
+	padding: 15px;
 }
 
 .alert-success {
@@ -251,7 +390,69 @@ section p {
 }
 
 
-/* 14. Footer */
+/* Invalid form input */
+
+.form-control.is-invalid,
+.form-select.is-invalid {
+	border-color: #b42318;
+}
+
+.invalid-feedback {
+	color: #b42318;
+	font-size: 0.85rem;
+	font-weight: 500;
+}
+
+
+/* Valid form input */
+
+.form-control.is-valid,
+.form-select.is-valid {
+	border-color: #216b36;
+}
+
+
+/* 16. How it works side panel */
+
+#helpPanel {
+	background-color: var(--white);
+	color: var(--text-colour);
+	max-width: 100%;
+}
+
+#helpPanel .offcanvas-header {
+	background-color: var(--primary-colour);
+	color: var(--white);
+	padding: 20px;
+}
+
+#helpPanel .offcanvas-title {
+	color: var(--white);
+	font-size: 1.25rem;
+	font-weight: bold;
+}
+
+#helpPanel .btn-close {
+	filter: invert(1) grayscale(100%) brightness(200%);
+	opacity: 1;
+}
+
+#helpPanel .offcanvas-body {
+	padding: 25px;
+}
+
+#helpPanel li {
+	margin-bottom: 15px;
+	line-height: 1.7;
+}
+
+#helpPanel li::marker {
+	color: var(--hover-colour);
+	font-weight: bold;
+}
+
+
+/* 17. Footer */
 
 footer {
 	text-align: center;
@@ -261,20 +462,41 @@ footer {
 }
 
 
-/* 15. Keyboard accessibility */
+/* 18. Keyboard accessibility */
 
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
-select:focus-visible {
+select:focus-visible,
+textarea:focus-visible {
 	outline: 3px solid var(--secondary-colour);
 	outline-offset: 3px;
 }
 
+/* White focus indicators on dark backgrounds */
 
-/* 16. Tablet and mobile responsiveness */
+.navbar a:focus-visible,
+.navbar button:focus-visible,
+#helpPanel .btn-close:focus-visible {
+	outline-color: var(--white);
+}
+
+
+/* 19. Tablet and mobile responsiveness */
 
 @media (max-width: 767px) {
+
+	.navbar-brand {
+		font-size: 1.15rem;
+	}
+
+	.navbar-collapse {
+		padding-top: 15px;
+	}
+
+	.navbar .nav-link {
+		padding: 10px;
+	}
 
 	h1 {
 		font-size: 1.9rem;
@@ -291,39 +513,58 @@ select:focus-visible {
 		padding: 20px;
 	}
 
-	h2 {
+	#submit-title,
+	#browse-title {
 		font-size: 1.4rem;
 	}
 
-	#submit .btn-primary {
+	#resourceForm .btn-dark {
 		width: 100%;
 	}
 
-	.card-body {
+	#categoryFilters button {
+		font-size: 0.85rem;
+		padding: 7px 12px;
+	}
+
+	.resource-card .card-body {
 		padding: 15px;
 	}
 }
 
 
-/* 17. Reduced motion accessibility */
+/* Small mobile screens */
+
+@media (max-width: 375px) {
+
+	h1 {
+		font-size: 1.6rem;
+	}
+
+	#submit,
+	#browse {
+		padding: 15px;
+	}
+
+	#categoryFilters button {
+		padding: 6px 10px;
+	}
+}
+
+
+/* 20. Reduced motion accessibility */
 
 @media (prefers-reduced-motion: reduce) {
 
-	.card,
-	.btn-primary {
+	.resource-card,
+	#resourceForm .btn-dark,
+	#categoryFilters button,
+	#helpPanel,
+	.navbar-collapse {
 		transition: none;
 	}
 
-	.card:hover {
+	.resource-card:hover {
 		transform: none;
 	}
 }
-Copy/* Category labels on the cards */
-.tag-html          { background: #e34c26; color: #fff; }
-.tag-css           { background: #2965f1; color: #fff; }
-.tag-javascript    { background: #f0db4f; color: #000; }
-.tag-php           { background: #777bb3; color: #fff; }
-.tag-git           { background: #f05032; color: #fff; }
-.tag-accessibility { background: #1f7a4d; color: #fff; }
-.tag-design        { background: #c2185b; color: #fff; }
-.tag-other         { background: #6c757d; color: #fff; }
