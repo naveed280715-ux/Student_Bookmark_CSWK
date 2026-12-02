@@ -1,0 +1,35 @@
+body {
+	background: #f3f6fa;
+	color: #18283a;
+}
+
+.card {
+	border: 1px solid #d4deea;
+	border-radius: 0.85rem;
+	box-shadow: 0 3px 12px #18283a0d;
+}
+
+.col-12 {
+	width: 100%;
+}
+
+@media (min-width: 768px) {
+	.col-md-6 {
+		width: 50%;
+	}
+
+	#categoryFilter {
+		max-width: 18rem;
+	}
+}
+
+@media (min-width: 992px) {
+	.col-lg-4 {
+		width: 33.333333%;
+	}
+}
+
+:focus-visible {
+    outline: 3px solid #a64b00;
+    outline-offset: 3px;
+}
