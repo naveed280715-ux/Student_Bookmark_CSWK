@@ -462,8 +462,8 @@ footer {
 }
 
 
-/* 18. Keyboard accessibility */
 
+/* 18. Keyboard accessibility */
 
 a:focus-visible,
 button:focus-visible,
@@ -474,7 +474,13 @@ textarea:focus-visible,
 .form-control:focus-visible,
 .form-select:focus-visible,
 .navbar-toggler:focus-visible,
-.btn-close:focus-visible {
+.btn-close:focus-visible,
+.navbar .nav-link:focus-visible,
+#resourceForm .btn-dark:focus-visible,
+#categoryFilters button:focus-visible,
+#resourceForm .form-control:focus-visible,
+#resourceForm .form-select:focus-visible,
+#search:focus-visible {
     outline: 3px solid var(--secondary-colour);
     outline-offset: 3px;
 }
@@ -483,10 +489,19 @@ textarea:focus-visible,
 /* White focus indicators on dark backgrounds */
 
 .navbar a:focus-visible,
-.navbar button:focus-visible,
-#helpPanel .btn-close:focus-visible {
-	outline-color: var(--white);
+.navbar .nav-link:focus-visible,
+.navbar button:focus-visible {
+    outline: 3px solid var(--white);
+    outline-offset: 3px;
 }
+
+/* Account for the inverted close button colour */
+
+#helpPanel .btn-close:focus-visible {
+    outline: 3px solid #000000;
+    outline-offset: 3px;
+}
+
 
 
 /* 19. Tablet and mobile responsiveness */
