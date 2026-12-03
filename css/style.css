@@ -141,10 +141,10 @@ h1 {
 
 .form-control,
 .form-select {
-	border: 1px solid #929eae;
-	border-radius: 8px;
-	padding: 12px;
-	font-size: 1rem;
+    border: 1px solid #7a8699;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 1rem;
 }
 
 .form-control::placeholder {
@@ -464,14 +464,21 @@ footer {
 
 /* 18. Keyboard accessibility */
 
+
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 select:focus-visible,
-textarea:focus-visible {
-	outline: 3px solid var(--secondary-colour);
-	outline-offset: 3px;
+textarea:focus-visible,
+.btn:focus-visible,
+.form-control:focus-visible,
+.form-select:focus-visible,
+.navbar-toggler:focus-visible,
+.btn-close:focus-visible {
+    outline: 3px solid var(--secondary-colour);
+    outline-offset: 3px;
 }
+
 
 /* White focus indicators on dark backgrounds */
 
@@ -560,7 +567,11 @@ textarea:focus-visible {
 	#resourceForm .btn-dark,
 	#categoryFilters button,
 	#helpPanel,
-	.navbar-collapse {
+	
+    .navbar-collapse,
+    .collapsing,
+    .offcanvas {
+
 		transition: none;
 	}
 
