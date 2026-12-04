@@ -1,28 +1,48 @@
 <!doctype html>
+<!-- lang="en-GB" tells browsers and screen readers the page is in British English -->
 <html lang="en-GB">
 <head>
-  <meta charset="utf-8">
+  <meta charset="utf-8"> <!-- lets the page show any character, such as é or — -->
+
+  <!-- Makes the page fit phone screens (needed for responsive design) -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
   <title>Student Resource Hub</title>
+
+  <!-- Short summary used by search engines (Lighthouse SEO check) -->
+  <meta name="description" content="A student-built directory of web development tools, documentation and cheat sheets.">
+
+  <!-- Bootstrap CSS: ready-made styles for the grid, navbar, forms and buttons -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Our own CSS (Salma). It comes AFTER Bootstrap so our styles win -->
   <link href="css/style.css" rel="stylesheet">
 </head>
 <body>
+
+  <!-- ===== HEADER: the navigation bar ===== -->
   <header>
+    <!-- navbar-expand-md: full menu on wide screens, collapses into a hamburger below 768px
+         aria-label names this <nav> for screen reader users -->
     <nav class="navbar navbar-expand-md bg-dark" data-bs-theme="dark" aria-label="Main navigation">
       <div class="container">
         <a class="navbar-brand" href="./">Resource Hub</a>
 
+        <!-- The hamburger button. Bootstrap JavaScript opens/closes the element with id="mainNav".
+             aria-expanded tells screen readers whether the menu is open. -->
         <button class="navbar-toggler" type="button"
                 data-bs-toggle="collapse" data-bs-target="#mainNav"
                 aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
           <span class="navbar-toggler-icon"></span>
         </button>
 
+        <!-- The menu links. ms-auto pushes them to the right. -->
         <div class="collapse navbar-collapse" id="mainNav">
           <ul class="navbar-nav ms-auto">
+            <!-- href="#browse" jumps to the element with id="browse" on this page -->
             <li class="nav-item"><a class="nav-link" href="#browse">Browse</a></li>
             <li class="nav-item"><a class="nav-link" href="#submit">Submit</a></li>
+            <!-- This link opens the "How it works" side panel (offcanvas) at the bottom of the page -->
             <li class="nav-item"><a class="nav-link" href="#" data-bs-toggle="offcanvas" data-bs-target="#helpPanel" aria-controls="helpPanel">How it works</a></li>
           </ul>
         </div>
@@ -30,38 +50,55 @@
     </nav>
   </header>
 
+  <!-- ===== MAIN: the content of the page (only one <main> per page) ===== -->
   <main class="container my-4">
     <h1>Student Resource Hub</h1>
     <p class="lead">Web dev tools, docs and cheat sheets — shared by students.</p>
 
     <!-- ===== SUBMIT FORM ===== -->
+    <!-- aria-labelledby links this section to its heading, so screen readers announce its name -->
     <section id="submit" aria-labelledby="submit-title">
       <h2 id="submit-title">Submit a resource</h2>
 
+      <!-- Hidden message box. JavaScript (Person 3) shows success/error messages here.
+           d-none = hidden. role="alert" makes screen readers read the message out. -->
       <div id="formAlert" class="alert d-none" role="alert"></div>
 
+      <!-- novalidate turns off the browser's own pop-up errors, because
+           our JavaScript does the validation instead -->
       <form id="resourceForm" novalidate>
+
+        <!-- Title -->
         <div class="mb-3">
+          <!-- for="title" links the label to the input with id="title":
+               clicking the label focuses the box, and screen readers read it -->
           <label for="title" class="form-label">Title</label>
+          <!-- name="title" is the name PHP receives. maxlength stops typing past 100 characters. -->
           <input id="title" name="title" class="form-control" maxlength="100" placeholder="e.g. MDN Web Docs">
+          <!-- Error text, hidden until JavaScript marks the field as invalid -->
           <div class="invalid-feedback">Give it a title (3–100 characters).</div>
         </div>
 
+        <!-- URL -->
         <div class="mb-3">
           <label for="url" class="form-label">URL</label>
+          <!-- type="url" gives phones a keyboard with / and .com.
+               JavaScript checks it starts with http:// or https:// -->
           <input id="url" name="url" type="url" class="form-control" placeholder="https://…">
           <div class="invalid-feedback">Enter a link starting with http:// or https://</div>
         </div>
 
+        <!-- Category dropdown. Each <option> is one choice in the list.
+             The spelling must match the filter buttons, the PHP and the CSS tag names. -->
         <div class="mb-3">
           <label for="category" class="form-label">Category</label>
           <select id="category" name="category" class="form-select">
-            <option value="">Choose…</option>
+            <option value="">Choose…</option> <!-- empty value = nothing chosen yet -->
             <option>HTML</option>
             <option>CSS</option>
             <option>JavaScript</option>
             <option>PHP</option>
-            <option>Git &amp; GitHub</option>
+            <option>Git &amp; GitHub</option> <!-- &amp; is how you write & in HTML -->
             <option>Accessibility</option>
             <option>Design</option>
             <option>Other</option>
@@ -69,12 +106,14 @@
           <div class="invalid-feedback">Choose a category.</div>
         </div>
 
+        <!-- Optional description -->
         <div class="mb-3">
           <label for="description" class="form-label">Description (optional)</label>
           <textarea id="description" name="description" class="form-control" rows="3" maxlength="300"></textarea>
         </div>
 
-        <button type="submit" class="btn btn-dark">Add resource</button>
+        <!-- type="submit" sends the form. btn-primary is styled purple in style.css -->
+        <button type="submit" class="btn btn-primary">Add resource</button>
       </form>
     </section>
 
@@ -82,35 +121,44 @@
     <section id="browse" aria-labelledby="browse-title">
       <h2 id="browse-title">Browse resources</h2>
 
-      <!-- Category filter buttons -->
+      <!-- Category filter buttons. JavaScript will filter the cards when one is clicked.
+           btn-primary = the selected button, btn-outline-primary = the others.
+           aria-pressed tells screen readers which button is selected. -->
       <div id="categoryFilters" class="d-flex flex-wrap gap-2 mb-3" role="group" aria-label="Filter by category">
-        <button type="button" class="btn btn-sm btn-dark" aria-pressed="true">All</button>
-        <button type="button" class="btn btn-sm btn-outline-dark" aria-pressed="false">HTML</button>
-        <button type="button" class="btn btn-sm btn-outline-dark" aria-pressed="false">CSS</button>
-        <button type="button" class="btn btn-sm btn-outline-dark" aria-pressed="false">JavaScript</button>
-        <button type="button" class="btn btn-sm btn-outline-dark" aria-pressed="false">PHP</button>
-        <button type="button" class="btn btn-sm btn-outline-dark" aria-pressed="false">Git &amp; GitHub</button>
-        <button type="button" class="btn btn-sm btn-outline-dark" aria-pressed="false">Accessibility</button>
-        <button type="button" class="btn btn-sm btn-outline-dark" aria-pressed="false">Design</button>
-        <button type="button" class="btn btn-sm btn-outline-dark" aria-pressed="false">Other</button>
+        <button type="button" class="btn btn-sm btn-primary" aria-pressed="true">All</button>
+        <button type="button" class="btn btn-sm btn-outline-primary" aria-pressed="false">HTML</button>
+        <button type="button" class="btn btn-sm btn-outline-primary" aria-pressed="false">CSS</button>
+        <button type="button" class="btn btn-sm btn-outline-primary" aria-pressed="false">JavaScript</button>
+        <button type="button" class="btn btn-sm btn-outline-primary" aria-pressed="false">PHP</button>
+        <button type="button" class="btn btn-sm btn-outline-primary" aria-pressed="false">Git &amp; GitHub</button>
+        <button type="button" class="btn btn-sm btn-outline-primary" aria-pressed="false">Accessibility</button>
+        <button type="button" class="btn btn-sm btn-outline-primary" aria-pressed="false">Design</button>
+        <button type="button" class="btn btn-sm btn-outline-primary" aria-pressed="false">Other</button>
       </div>
 
-      <!-- Search box -->
+      <!-- Search box. The label is hidden visually (visually-hidden) but still read by screen readers. -->
       <label for="search" class="visually-hidden">Search resources</label>
       <input id="search" type="search" class="form-control mb-2" placeholder="Search resources…">
 
-      <!-- Result count (read out by screen readers) -->
+      <!-- JavaScript writes "3 resources found" here.
+           aria-live="polite" makes screen readers announce changes. -->
       <p id="resultCount" class="small text-body-secondary" aria-live="polite"></p>
 
-      <!-- Cards go here: JavaScript (Person 3) will fill this box -->
+      <!-- The box where JavaScript (Person 3) puts the resource cards.
+           row-cols-1 row-cols-md-2: 1 card per row on phones, 2 on larger screens (Bootstrap 12-column grid). -->
       <div id="resourceList" class="row row-cols-1 row-cols-md-2 g-3">
 
-        <!-- Example card for Salma to style. JavaScript will replace it later. -->
+        <!-- EXAMPLE CARD so we can see the design. JavaScript should clear this box before showing real cards. -->
         <div class="col">
+          <!-- <article> = one self-contained item. resource-card is our own class. -->
           <article class="card h-100 resource-card">
             <div class="card-body">
+              <!-- The coloured category label. tag-javascript is coloured in style.css. -->
               <span class="badge tag-javascript">JavaScript</span>
               <h3 class="h5 card-title mt-2">
+                <!-- target="_blank" opens a new tab. rel="noopener noreferrer" keeps the new tab from
+                     controlling this page (a security best practice for outbound links).
+                     stretched-link makes the whole card clickable. -->
                 <a href="https://developer.mozilla.org/" target="_blank" rel="noopener noreferrer" class="stretched-link">MDN Web Docs</a>
               </h3>
               <p class="small text-body-secondary mb-1">developer.mozilla.org</p>
@@ -123,11 +171,14 @@
     </section>
   </main>
 
+  <!-- ===== FOOTER ===== -->
   <footer class="container py-4 border-top">
     <p class="mb-0">Student Resource Hub · CW2 group project</p>
   </footer>
 
-  <!-- "How it works" side panel (opens from the navbar) -->
+  <!-- ===== "HOW IT WORKS" SIDE PANEL =====
+       Bootstrap "offcanvas": slides in from the right when the navbar link is clicked.
+       The × button closes it. -->
   <div class="offcanvas offcanvas-end" tabindex="-1" id="helpPanel" aria-labelledby="helpTitle">
     <div class="offcanvas-header">
       <h2 class="offcanvas-title h5" id="helpTitle">How it works</h2>
@@ -142,6 +193,9 @@
     </div>
   </div>
 
+  <!-- Scripts go last so the page appears first.
+       1) Bootstrap JavaScript: makes the hamburger menu and side panel work.
+       2) Our own JavaScript (Person 3): validation, fetch requests and filtering. -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/script.js"></script>
 </body>
