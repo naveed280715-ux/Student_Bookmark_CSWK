@@ -55,6 +55,37 @@
     <h1>Student Resource Hub</h1>
     <p class="lead">Web dev tools, docs and cheat sheets — shared by students.</p>
 
+    <!-- ===== WEATHER CARD ===== -->
+    <section id="weather" aria-labelledby="weather-title" class="mb-4">
+      <h2 id="weather-title">Current weather</h2>
+
+      <!-- City picker. Each option's value is "latitude,longitude" for that city.
+           Changing it reloads the weather via js/weather.js. -->
+      <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+        <label for="weatherCity" class="form-label mb-0">Choose a city:</label>
+        <select id="weatherCity" class="form-select w-auto">
+          <option value="51.51,-0.13" selected>London</option>
+          <option value="48.85,2.35">Paris</option>
+          <option value="40.71,-74.01">New York</option>
+          <option value="35.68,139.69">Tokyo</option>
+          <option value="25.20,55.27">Dubai</option>
+          <option value="19.08,72.88">Mumbai</option>
+          <option value="-33.87,151.21">Sydney</option>
+          <option value="-22.91,-43.17">Rio de Janeiro</option>
+          <option value="-33.92,18.42">Cape Town</option>
+        </select>
+      </div>
+
+      <!-- The emoji weather icon. The style makes it big enough to see.
+           aria-hidden="true": screen readers don't read the emoji aloud,
+           because the description in the line below covers it. -->
+      <p id="weatherIcon" class="mb-0" style="font-size: 2.5rem;" aria-hidden="true">☁️</p>
+
+      <!-- JavaScript writes the weather here. aria-live="polite" makes screen
+           readers announce the update when it changes. -->
+      <p id="weatherInfo" class="text-body-secondary" aria-live="polite">Loading weather…</p>
+    </section>
+
     <!-- ===== SUBMIT FORM ===== -->
     <!-- aria-labelledby links this section to its heading, so screen readers announce its name -->
     <section id="submit" aria-labelledby="submit-title">
@@ -195,8 +226,10 @@
 
   <!-- Scripts go last so the page appears first.
        1) Bootstrap JavaScript: makes the hamburger menu and side panel work.
-       2) Our own JavaScript (Person 3): validation, fetch requests and filtering. -->
+       2) Our own JavaScript (Person 3): validation, fetch requests and filtering.
+       3) Weather script: fetches live weather from Open-Meteo. -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/script.js"></script>
+  <script src="js/weather.js"></script>
 </body>
 </html>
