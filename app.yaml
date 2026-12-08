@@ -1,8 +1,8 @@
 # Where to host the app (Wasmer Edge).
 # Spaces matter in YAML: keep the indentation as it is.
 kind: wasmer.io/App.v0
-name: my-team-app                  # CHANGE: same as your Project link
-# owner: your-wasmer-username      # CHANGE: remove the first # and add your username
+name: student-bookmark                  # CHANGE: same as your Project link
+owner: naveed2875     # CHANGE: remove the first # and add your username
 package: .
 # Saved data lives on a volume so it survives redeploys.
 env:
