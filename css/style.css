@@ -594,3 +594,53 @@ textarea:focus-visible,
 		transform: none;
 	}
 }
+
+/* Category labels on the cards */
+
+/* HTML - Orange */
+.tag-html {
+    background-color: #ffedd5;
+    color: #9a3412;
+}
+
+/* CSS - Blue */
+.tag-css {
+    background-color: #dbeafe;
+    color: #1e40af;
+}
+
+/* JavaScript - Yellow */
+.tag-javascript {
+    background-color: #f0db4f;
+    color: #332b00;
+}
+
+/* PHP - Purple */
+.tag-php {
+    background-color: #ede9fe;
+    color: #5b21b6;
+}
+
+/* Git and GitHub - Red */
+.tag-git {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+/* Accessibility - Green */
+.tag-accessibility {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+/* Design - Pink */
+.tag-design {
+    background-color: #fce7f3;
+    color: #9d174d;
+}
+
+/* Other - Grey */
+.tag-other {
+    background-color: #e5e7eb;
+    color: #374151;
+}
