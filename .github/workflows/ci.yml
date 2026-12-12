@@ -1,39 +1,60 @@
-# GitHub Actions workflow. Results appear in the Actions tab of your repository.
-#   test   : checks every change.
-#   deploy : OPTIONAL. Does nothing unless you add a WASMER_TOKEN secret.
-#            Most teams let Wasmer deploy through its own link to GitHub.
+# GitHub Actions workflow. Results appear in the Actions tab of the repository.
+#   test   : checks every push and pull request.
+#   deploy : optional. Skipped unless a WASMER_TOKEN secret is set.
 name: CI/CD
 
-# When it runs: pushes to main, and pull requests.
 on:
   push:
     branches: [main]
   pull_request:
 
+# Least privilege: the workflow only needs to read the code.
+permissions:
+  contents: read
+
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      # Download your code, then install PHP.
       - uses: actions/checkout@v4
       - uses: shivammathur/setup-php@v2
         with:
-          php-version: "8.3"
+          php-version: "8.3"   # keep in step with the PHP version in wasmer.toml
+
       - name: Check PHP syntax
-        run: find app -name '*.php' -print0 | xargs -0 -n1 php -l
-      # Start the app in the background, wait, then run the checks.
-      - name: Run the app and test it
+        run: find app -name '*.php' -print0 | xargs -0 -r -n1 php -l
+
+      - name: Check JavaScript syntax
+        run: for f in app/js/*.js; do node --check "$f"; done
+
+      - name: Check data.json is valid JSON
+        run: jq empty data/data.json
+
+      - name: Start the app
         run: |
           php -S localhost:8000 -t app > server.log 2>&1 &
-          sleep 2
-          bash test.sh http://localhost:8000
+          # Wait up to 10 seconds for the server to answer
+          for i in $(seq 1 20); do
+            curl -s -o /dev/null http://localhost:8000/ && exit 0
+            sleep 0.5
+          done
+          echo "Server did not start"; cat server.log; exit 1
 
-  # Runs only if the tests passed and this is a push to main.
+      - name: Run tests
+        run: bash test.sh http://localhost:8000
+
+      - name: Show server log if anything failed
+        if: failure()
+        run: cat server.log
+
   deploy:
     needs: test
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    # The token comes from the repository secrets, never from the code.
+    # Only one deploy at a time; a newer push cancels an older one still running.
+    concurrency:
+      group: deploy
+      cancel-in-progress: true
     env:
       WASMER_TOKEN: ${{ secrets.WASMER_TOKEN }}
     steps:
@@ -41,7 +62,7 @@ jobs:
       - name: Deploy to Wasmer Edge
         run: |
           if [ -z "$WASMER_TOKEN" ]; then
-            echo "::notice::WASMER_TOKEN is not set; skipping this optional deploy."
+            echo "::notice::WASMER_TOKEN is not set; skipping the optional deploy."
             exit 0
           fi
           curl https://get.wasmer.io -sSfL | sh

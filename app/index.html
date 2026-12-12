@@ -1,68 +1,61 @@
 <!doctype html>
-<!-- lang="en-GB" tells browsers and screen readers the page is in British English -->
+<!-- lang="en-GB": the page is in British English (helps screen readers and search engines) -->
 <html lang="en-GB">
 <head>
-  <meta charset="utf-8"> <!-- lets the page show any character, such as é or — -->
-
-  <!-- Makes the page fit phone screens (needed for responsive design) -->
+  <meta charset="utf-8">
+  <!-- Fits the page to phone screens (needed for responsive design) -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
   <title>Student Resource Hub</title>
-
-  <!-- Short summary used by search engines (Lighthouse SEO check) -->
   <meta name="description" content="A student-built directory of web development tools, documentation and cheat sheets.">
 
-  <!-- Bootstrap CSS: ready-made styles for the grid, navbar, forms and buttons -->
+  <!-- Bootstrap first, then our own CSS so our styles win -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
-  <!-- Our own CSS (Salma). It comes AFTER Bootstrap so our styles win -->
   <link href="css/style.css" rel="stylesheet">
 </head>
 <body>
 
-  <!-- ===== HEADER: the navigation bar ===== -->
+  <!-- Skip link: lets keyboard users jump past the menu. Only visible when focused with Tab. -->
+  <a href="#main" class="visually-hidden-focusable skip-link">Skip to main content</a>
+
+  <!-- ===== HEADER ===== -->
   <header>
-    <!-- navbar-expand-md: full menu on wide screens, collapses into a hamburger below 768px
-         aria-label names this <nav> for screen reader users -->
+    <!-- navbar-expand-md: full menu on wide screens, hamburger menu below 768px -->
     <nav class="navbar navbar-expand-md bg-dark" data-bs-theme="dark" aria-label="Main navigation">
       <div class="container">
         <a class="navbar-brand" href="./">Resource Hub</a>
 
-        <!-- The hamburger button. Bootstrap JavaScript opens/closes the element with id="mainNav".
-             aria-expanded tells screen readers whether the menu is open. -->
         <button class="navbar-toggler" type="button"
                 data-bs-toggle="collapse" data-bs-target="#mainNav"
                 aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
           <span class="navbar-toggler-icon"></span>
         </button>
 
-        <!-- The menu links. ms-auto pushes them to the right. -->
         <div class="collapse navbar-collapse" id="mainNav">
           <ul class="navbar-nav ms-auto">
-            <!-- href="#browse" jumps to the element with id="browse" on this page -->
             <li class="nav-item"><a class="nav-link" href="#browse">Browse</a></li>
             <li class="nav-item"><a class="nav-link" href="#submit">Submit</a></li>
-            <!-- This link opens the "How it works" side panel (offcanvas) at the bottom of the page -->
-            <li class="nav-item"><a class="nav-link" href="#" data-bs-toggle="offcanvas" data-bs-target="#helpPanel" aria-controls="helpPanel">How it works</a></li>
+            <!-- A button, not a link, because it opens a panel instead of going to a page -->
+            <li class="nav-item">
+              <button type="button" class="nav-link btn btn-link" data-bs-toggle="offcanvas"
+                      data-bs-target="#helpPanel" aria-controls="helpPanel">How it works</button>
+            </li>
           </ul>
         </div>
       </div>
     </nav>
   </header>
 
-  <!-- ===== MAIN: the content of the page (only one <main> per page) ===== -->
-  <main class="container my-4">
+  <!-- ===== MAIN CONTENT (one <main> per page) ===== -->
+  <main id="main" class="container my-4" tabindex="-1">
     <h1>Student Resource Hub</h1>
     <p class="lead">Web dev tools, docs and cheat sheets — shared by students.</p>
 
-    <!-- ===== WEATHER CARD ===== -->
-    <section id="weather" aria-labelledby="weather-title" class="mb-4">
+    <!-- ===== WEATHER (live data from the Open-Meteo API, see js/weather.js) ===== -->
+    <section id="weather" aria-labelledby="weather-title">
       <h2 id="weather-title">Current weather</h2>
-
-      <!-- City picker. Each option's value is "latitude,longitude" for that city.
-           Changing it reloads the weather via js/weather.js. -->
       <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
         <label for="weatherCity" class="form-label mb-0">Choose a city:</label>
+        <!-- Each value is "latitude,longitude" -->
         <select id="weatherCity" class="form-select w-auto">
           <option value="51.51,-0.13" selected>London</option>
           <option value="48.85,2.35">Paris</option>
@@ -75,86 +68,19 @@
           <option value="-33.92,18.42">Cape Town</option>
         </select>
       </div>
-
-      <!-- The emoji weather icon. The style makes it big enough to see.
-           aria-hidden="true": screen readers don't read the emoji aloud,
-           because the description in the line below covers it. -->
-      <p id="weatherIcon" class="mb-0" style="font-size: 2.5rem;" aria-hidden="true">☁️</p>
-
-      <!-- JavaScript writes the weather here. aria-live="polite" makes screen
-           readers announce the update when it changes. -->
-      <p id="weatherInfo" class="text-body-secondary" aria-live="polite">Loading weather…</p>
-    </section>
-
-    <!-- ===== SUBMIT FORM ===== -->
-    <!-- aria-labelledby links this section to its heading, so screen readers announce its name -->
-    <section id="submit" aria-labelledby="submit-title">
-      <h2 id="submit-title">Submit a resource</h2>
-
-      <!-- Hidden message box. JavaScript (Person 3) shows success/error messages here.
-           d-none = hidden. role="alert" makes screen readers read the message out. -->
-      <div id="formAlert" class="alert d-none" role="alert"></div>
-
-      <!-- novalidate turns off the browser's own pop-up errors, because
-           our JavaScript does the validation instead -->
-      <form id="resourceForm" novalidate>
-
-        <!-- Title -->
-        <div class="mb-3">
-          <!-- for="title" links the label to the input with id="title":
-               clicking the label focuses the box, and screen readers read it -->
-          <label for="title" class="form-label">Title</label>
-          <!-- name="title" is the name PHP receives. maxlength stops typing past 100 characters. -->
-          <input id="title" name="title" class="form-control" maxlength="100" placeholder="e.g. MDN Web Docs">
-          <!-- Error text, hidden until JavaScript marks the field as invalid -->
-          <div class="invalid-feedback">Give it a title (3–100 characters).</div>
-        </div>
-
-        <!-- URL -->
-        <div class="mb-3">
-          <label for="url" class="form-label">URL</label>
-          <!-- type="url" gives phones a keyboard with / and .com.
-               JavaScript checks it starts with http:// or https:// -->
-          <input id="url" name="url" type="url" class="form-control" placeholder="https://…">
-          <div class="invalid-feedback">Enter a link starting with http:// or https://</div>
-        </div>
-
-        <!-- Category dropdown. Each <option> is one choice in the list.
-             The spelling must match the filter buttons, the PHP and the CSS tag names. -->
-        <div class="mb-3">
-          <label for="category" class="form-label">Category</label>
-          <select id="category" name="category" class="form-select">
-            <option value="">Choose…</option> <!-- empty value = nothing chosen yet -->
-            <option>HTML</option>
-            <option>CSS</option>
-            <option>JavaScript</option>
-            <option>PHP</option>
-            <option>Git &amp; GitHub</option> <!-- &amp; is how you write & in HTML -->
-            <option>Accessibility</option>
-            <option>Design</option>
-            <option>Other</option>
-          </select>
-          <div class="invalid-feedback">Choose a category.</div>
-        </div>
-
-        <!-- Optional description -->
-        <div class="mb-3">
-          <label for="description" class="form-label">Description (optional)</label>
-          <textarea id="description" name="description" class="form-control" rows="3" maxlength="300"></textarea>
-        </div>
-
-        <!-- type="submit" sends the form. btn-primary is styled purple in style.css -->
-        <button type="submit" class="btn btn-primary">Add resource</button>
-      </form>
+      <div class="d-flex align-items-center gap-3">
+        <!-- aria-hidden: screen readers skip the emoji; the text next to it describes the weather -->
+        <p id="weatherIcon" class="weather-icon mb-0" aria-hidden="true">☁️</p>
+        <!-- aria-live: screen readers announce the new weather when it changes -->
+        <p id="weatherInfo" class="mb-0 text-body-secondary" aria-live="polite">Loading weather…</p>
+      </div>
     </section>
 
     <!-- ===== BROWSE LIST ===== -->
     <section id="browse" aria-labelledby="browse-title">
       <h2 id="browse-title">Browse resources</h2>
 
-      <!-- Category filter buttons. JavaScript will filter the cards when one is clicked.
-           btn-primary = the selected button, btn-outline-primary = the others.
-           aria-pressed tells screen readers which button is selected. -->
+      <!-- Filter buttons. script.js swaps btn-primary/btn-outline-primary and aria-pressed. -->
       <div id="categoryFilters" class="d-flex flex-wrap gap-2 mb-3" role="group" aria-label="Filter by category">
         <button type="button" class="btn btn-sm btn-primary" aria-pressed="true">All</button>
         <button type="button" class="btn btn-sm btn-outline-primary" aria-pressed="false">HTML</button>
@@ -167,38 +93,69 @@
         <button type="button" class="btn btn-sm btn-outline-primary" aria-pressed="false">Other</button>
       </div>
 
-      <!-- Search box. The label is hidden visually (visually-hidden) but still read by screen readers. -->
       <label for="search" class="visually-hidden">Search resources</label>
       <input id="search" type="search" class="form-control mb-2" placeholder="Search resources…">
 
-      <!-- JavaScript writes "3 resources found" here.
-           aria-live="polite" makes screen readers announce changes. -->
+      <!-- script.js writes "3 resources found" here; aria-live announces it -->
       <p id="resultCount" class="small text-body-secondary" aria-live="polite"></p>
 
-      <!-- The box where JavaScript (Person 3) puts the resource cards.
-           row-cols-1 row-cols-md-2: 1 card per row on phones, 2 on larger screens (Bootstrap 12-column grid). -->
-      <div id="resourceList" class="row row-cols-1 row-cols-md-2 g-3">
+      <!-- script.js puts the resource cards here. 1 card per row on phones, 2 on wider screens. -->
+      <div id="resourceList" class="row row-cols-1 row-cols-md-2 g-3"></div>
 
-        <!-- EXAMPLE CARD so we can see the design. JavaScript should clear this box before showing real cards. -->
-        <div class="col">
-          <!-- <article> = one self-contained item. resource-card is our own class. -->
-          <article class="card h-100 resource-card">
-            <div class="card-body">
-              <!-- The coloured category label. tag-javascript is coloured in style.css. -->
-              <span class="badge tag-javascript">JavaScript</span>
-              <h3 class="h5 card-title mt-2">
-                <!-- target="_blank" opens a new tab. rel="noopener noreferrer" keeps the new tab from
-                     controlling this page (a security best practice for outbound links).
-                     stretched-link makes the whole card clickable. -->
-                <a href="https://developer.mozilla.org/" target="_blank" rel="noopener noreferrer" class="stretched-link">MDN Web Docs</a>
-              </h3>
-              <p class="small text-body-secondary mb-1">developer.mozilla.org</p>
-              <p class="card-text">The best reference for HTML, CSS and JavaScript.</p>
-            </div>
-          </article>
+      <noscript><p>Please turn on JavaScript to see the resources.</p></noscript>
+    </section>
+
+    <!-- ===== SUBMIT FORM ===== -->
+    <section id="submit" aria-labelledby="submit-title">
+      <h2 id="submit-title">Submit a resource</h2>
+
+      <!-- Success/error messages from script.js. role="alert" makes screen readers read them out. -->
+      <div id="formAlert" class="alert d-none" role="alert"></div>
+
+      <!-- novalidate: our JavaScript shows the errors instead of the browser's pop-ups -->
+      <form id="resourceForm" novalidate>
+        <div class="mb-3">
+          <label for="title" class="form-label">Title</label>
+          <!-- aria-describedby links the box to its error text, so screen readers read the error -->
+          <input id="title" name="title" class="form-control" required minlength="3" maxlength="100"
+                 aria-describedby="titleError" placeholder="e.g. MDN Web Docs">
+          <div id="titleError" class="invalid-feedback">Give it a title (3–100 characters).</div>
         </div>
 
-      </div>
+        <div class="mb-3">
+          <label for="url" class="form-label">URL</label>
+          <input id="url" name="url" type="url" class="form-control" required
+                 aria-describedby="urlError" placeholder="https://…">
+          <div id="urlError" class="invalid-feedback">Enter a link starting with http:// or https://</div>
+        </div>
+
+        <div class="mb-3">
+          <label for="category" class="form-label">Category</label>
+          <!-- Spelling must match the filter buttons, api.php and script.js -->
+          <select id="category" name="category" class="form-select" required aria-describedby="categoryError">
+            <option value="">Choose…</option>
+            <option>HTML</option>
+            <option>CSS</option>
+            <option>JavaScript</option>
+            <option>PHP</option>
+            <option>Git &amp; GitHub</option>
+            <option>Accessibility</option>
+            <option>Design</option>
+            <option>Other</option>
+          </select>
+          <div id="categoryError" class="invalid-feedback">Choose a category.</div>
+        </div>
+
+        <div class="mb-3">
+          <label for="description" class="form-label">Description (optional)</label>
+          <textarea id="description" name="description" class="form-control" rows="3" maxlength="300"
+                    aria-describedby="descriptionError"></textarea>
+          <div id="descriptionError" class="invalid-feedback">Keep it to 300 characters or fewer.</div>
+        </div>
+
+        <!-- btn-dark is restyled purple in style.css (section 9) -->
+        <button type="submit" class="btn btn-dark">Add resource</button>
+      </form>
     </section>
   </main>
 
@@ -207,9 +164,7 @@
     <p class="mb-0">Student Resource Hub · CW2 group project</p>
   </footer>
 
-  <!-- ===== "HOW IT WORKS" SIDE PANEL =====
-       Bootstrap "offcanvas": slides in from the right when the navbar link is clicked.
-       The × button closes it. -->
+  <!-- ===== "HOW IT WORKS" SIDE PANEL (Bootstrap offcanvas) ===== -->
   <div class="offcanvas offcanvas-end" tabindex="-1" id="helpPanel" aria-labelledby="helpTitle">
     <div class="offcanvas-header">
       <h2 class="offcanvas-title h5" id="helpTitle">How it works</h2>
@@ -224,10 +179,7 @@
     </div>
   </div>
 
-  <!-- Scripts go last so the page appears first.
-       1) Bootstrap JavaScript: makes the hamburger menu and side panel work.
-       2) Our own JavaScript (Person 3): validation, fetch requests and filtering.
-       3) Weather script: fetches live weather from Open-Meteo. -->
+  <!-- Scripts last so the page shows first -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/script.js"></script>
   <script src="js/weather.js"></script>

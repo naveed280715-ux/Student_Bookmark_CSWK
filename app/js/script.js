@@ -1,4 +1,6 @@
-//get HTML input box elements， they will be used 
+// script.js: form validation, loading and saving resources through api.php, search and filters
+
+//get HTML input box elements, they will be used
 const form = document.getElementById("resourceForm");
 const titleBox = document.getElementById("title");
 const urlBox = document.getElementById("url");
@@ -12,7 +14,7 @@ const resultCount = document.getElementById("resultCount");
 const filterButtons = document.querySelectorAll("#categoryFilters button");
 
 //API address for PHP
-const resourceApi = "api/resources.php";
+const resourceApi = "api.php";
 //create resources array and set default category to "All"
 let resources = [];
 let selectedCategory = "All";
@@ -97,6 +99,11 @@ function createResourceCard(resource) {
         link.rel = "noopener noreferrer";
         link.classList.add("stretched-link");
         link.textContent = resource.title;
+        //hidden text so screen reader users know the link opens a new tab
+        const newTab = document.createElement("span");
+        newTab.classList.add("visually-hidden");
+        newTab.textContent = " (opens in a new tab)";
+        link.appendChild(newTab);
         heading.appendChild(link);
     } else {
         heading.textContent = resource.title;
@@ -123,7 +130,7 @@ function renderResources(items) {
     for (let i = 0; i < items.length; i++) {
         resourceList.appendChild(createResourceCard(items[i]));
     }
-    resultCount.textContent = items.length + " resources found";
+    resultCount.textContent = items.length + (items.length === 1 ? " resource found" : " resources found");
 }
 
 //filter resources based on the selected category and search keyword
@@ -133,7 +140,7 @@ function filterResources() {
     for (let i = 0; i < resources.length; i++) {
         const item = resources[i];
         if ((selectedCategory === "All" || item.category === selectedCategory) &&
-            item.title.toLowerCase().includes(keyword)) {
+            (item.title + " " + item.description + " " + item.category).toLowerCase().includes(keyword)) {
             filtered.push(item);
         }
     }
@@ -210,13 +217,11 @@ async function saveResource(resource) {
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(resource)
         });
-//check whether the HTTP response is OK and whether PHP successfully saved the resource
-        if (!response.ok) {
-            throw new Error("HTTP " + response.status);
-        }
+//read PHP's JSON answer; if PHP rejected the resource, show PHP's own error message
         const data = await response.json();
-        if (data.success !== true) {
-            throw new Error("Unable to save resource");
+        if (!response.ok || data.success !== true) {
+            showMessage(data.error || "Unable to save resource.", true);
+            return;
         }
 //if successful, add the resource to the array, clear the search box
 //reset the category filter, show success message
@@ -225,6 +230,7 @@ async function saveResource(resource) {
         selectedCategory = "All";
         updateFilterButtons();
         filterResources();
+        form.reset();
         showMessage("Resource saved successfully.", false);
 //if unsuccessful, show red error message and log the error to the console
     } catch (error) {

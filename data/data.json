@@ -1,7 +1,42 @@
 [
     {
         "id": 1,
-        "name": "Example item",
-        "details": "Replace this with your own data"
+        "title": "MDN Web Docs",
+        "url": "https://developer.mozilla.org/",
+        "category": "JavaScript",
+        "description": "The best reference for HTML, CSS and JavaScript.",
+        "createdAt": "2026-12-12T11:00:00Z"
+    },
+    {
+        "id": 2,
+        "title": "Bootstrap 5 Documentation",
+        "url": "https://getbootstrap.com/docs/5.3/",
+        "category": "CSS",
+        "description": "Grid, components and utilities used in this project.",
+        "createdAt": "2026-12-12T11:00:00Z"
+    },
+    {
+        "id": 3,
+        "title": "PHP Manual",
+        "url": "https://www.php.net/manual/en/",
+        "category": "PHP",
+        "description": "Official PHP reference with examples for every function.",
+        "createdAt": "2026-12-12T11:00:00Z"
+    },
+    {
+        "id": 4,
+        "title": "Pro Git Book",
+        "url": "https://git-scm.com/book/en/v2",
+        "category": "Git & GitHub",
+        "description": "Free book covering Git from basics to branching.",
+        "createdAt": "2026-12-12T11:00:00Z"
+    },
+    {
+        "id": 5,
+        "title": "WebAIM WCAG Checklist",
+        "url": "https://webaim.org/standards/wcag/checklist",
+        "category": "Accessibility",
+        "description": "Plain-English checklist for accessible web pages.",
+        "createdAt": "2026-12-12T11:00:00Z"
     }
 ]

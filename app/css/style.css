@@ -1,7 +1,7 @@
 /* =========================================
    Student Resource Hub
    CW2 Web Technologies
-   Person 2 - CSS and Responsive Design
+   Salma - CSS and Responsive Design
    ========================================= */
 
 
@@ -65,6 +65,13 @@ body {
 	color: var(--white);
 }
 
+/* "How it works" is a <button>: remove Bootstrap's link underline */
+
+.navbar .nav-link.btn-link {
+	text-decoration: none;
+	border: 0;
+}
+
 .navbar-toggler {
 	border-color: rgba(255, 255, 255, 0.6);
 }
@@ -89,6 +96,29 @@ h1 {
 }
 
 
+/* Weather icon (moved here from an inline style in index.html) */
+
+.weather-icon {
+	font-size: 2.5rem;
+	line-height: 1;
+}
+
+
+/* Skip link: hidden until a keyboard user presses Tab */
+
+.skip-link:focus {
+	position: absolute;
+	top: 10px;
+	left: 10px;
+	z-index: 2000;
+	background-color: var(--white);
+	color: var(--primary-colour);
+	padding: 10px 16px;
+	border-radius: 8px;
+	font-weight: 600;
+}
+
+
 /* 5. Website introduction */
 
 .lead {
@@ -103,6 +133,7 @@ h1 {
 
 /* 6. Submission and browsing sections */
 
+#weather,
 #submit,
 #browse {
 	background-color: var(--white);
@@ -116,6 +147,7 @@ h1 {
 
 /* 7. Section headings */
 
+#weather-title,
 #submit-title,
 #browse-title {
 	color: var(--primary-colour);
@@ -530,11 +562,13 @@ textarea:focus-visible,
 		padding: 10px 15px 25px;
 	}
 
+	#weather,
 	#submit,
 	#browse {
 		padding: 20px;
 	}
 
+	#weather-title,
 	#submit-title,
 	#browse-title {
 		font-size: 1.4rem;
@@ -563,6 +597,7 @@ textarea:focus-visible,
 		font-size: 1.6rem;
 	}
 
+	#weather,
 	#submit,
 	#browse {
 		padding: 15px;

@@ -1,12 +1,10 @@
-# Where to host the app (Wasmer Edge).
-# Spaces matter in YAML: keep the indentation as it is.
+# Wasmer Edge deployment config
 kind: wasmer.io/App.v0
-name: student-bookmark                  # CHANGE: same as your Project link
-owner: naveed2875     # CHANGE: remove the first # and add your username
-package: .
-# Saved data lives on a volume so it survives redeploys.
+name: student-bookmark            # app name on Wasmer Edge
+owner: naveed2875                 # Wasmer account that deploys the app
+package: .                        # deploy using wasmer.toml in this folder
 env:
-  DATA_FILE: /storage/data.json
-volumes:
+  DATA_FILE: /storage/data.json   # read by app/api.php
+volumes:                          # persistent storage: survives redeploys
   - name: storage
     mount: /storage
