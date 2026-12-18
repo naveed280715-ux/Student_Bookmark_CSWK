@@ -1,3 +1,8 @@
+That's the **old** code, which is the one we're replacing. You're on the right page.
+
+**Step 1: copy the new code.** Click the **Copy** button on the code box below. It copies everything in one go.
+
+```html
 <!doctype html>
 <html lang="en">
 <head>
@@ -12,28 +17,42 @@
 </head>
 <body>
 
-  <!-- ===== MENU BAR ===== -->
-  <nav class="navbar bg-dark" data-bs-theme="dark">
-    <div class="container">
-      <a class="navbar-brand" href="./">Resource Hub</a>
-      <div>
-        <a class="nav-link d-inline me-3" href="#browse">Browse</a>
-        <a class="nav-link d-inline me-3" href="#submit">Submit</a>
-        <a class="nav-link d-inline" href="#help">How it works</a>
-      </div>S
-    </div>
-  </nav>
+  <!-- Skip link: lets keyboard users jump past the menu -->
+  <a class="visually-hidden-focusable skip-link" href="#main">Skip to main content</a>
+
+  <!-- ===== MENU BAR (collapses into a hamburger menu on small screens) ===== -->
+  <header>
+    <nav class="navbar navbar-expand-md bg-dark" data-bs-theme="dark" aria-label="Main menu">
+      <div class="container">
+        <a class="navbar-brand" href="./">Resource Hub</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu"
+                aria-controls="mainMenu" aria-expanded="false" aria-label="Open the menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainMenu">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" href="#browse">Browse</a></li>
+            <li class="nav-item"><a class="nav-link" href="#submit">Submit</a></li>
+            <li class="nav-item">
+              <button type="button" class="nav-link btn btn-link" data-bs-toggle="offcanvas"
+                      data-bs-target="#helpPanel" aria-controls="helpPanel">How it works</button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
 
   <!-- ===== MAIN CONTENT ===== -->
-  <main class="container my-4">
+  <main id="main" class="container my-4">
     <h1>Student Resource Hub</h1>
-    <p>Web dev tools, docs and cheat sheets, shared by students.</p>
+    <p class="lead">Web dev tools, docs and cheat sheets, shared by students.</p>
 
     <!-- ===== WEATHER (weather.js fills this in) ===== -->
-    <section id="weather">
-      <h2>Current weather</h2>
+    <section id="weather" aria-labelledby="weather-title">
+      <h2 id="weather-title">Current weather</h2>
 
-      <label for="weatherCity">Choose a city:</label>
+      <label for="weatherCity" class="form-label">Choose a city:</label>
       <!-- Each value is the city's latitude,longitude -->
       <select id="weatherCity" class="form-select w-auto mb-2">
         <option value="51.51,-0.13" selected>London</option>
@@ -52,8 +71,8 @@
     </section>
 
     <!-- ===== BROWSE RESOURCES ===== -->
-    <section id="browse">
-      <h2>Browse resources</h2>
+    <section id="browse" aria-labelledby="browse-title">
+      <h2 id="browse-title">Browse resources</h2>
 
       <!-- Category buttons (script.js handles the clicks) -->
       <div id="categoryFilters" class="mb-3">
@@ -69,33 +88,33 @@
       </div>
 
       <!-- Search box -->
-      <label for="search">Search resources:</label>
+      <label for="search" class="form-label">Search resources:</label>
       <input id="search" type="search" class="form-control mb-2" placeholder="Search…">
 
       <!-- script.js shows how many results were found here -->
-      <p id="resultCount"></p>
+      <p id="resultCount" aria-live="polite"></p>
 
       <!-- script.js adds the resource cards here -->
       <div id="resourceList" class="row row-cols-1 row-cols-md-2 g-3"></div>
     </section>
 
     <!-- ===== SUBMIT FORM ===== -->
-    <section id="submit" class="mt-4">
-      <h2>Submit a resource</h2>
+    <section id="submit" class="mt-4" aria-labelledby="submit-title">
+      <h2 id="submit-title">Submit a resource</h2>
 
       <!-- Success or error message (hidden until script.js shows it) -->
-      <div id="formAlert" class="alert d-none"></div>
+      <div id="formAlert" class="alert d-none" role="status" aria-live="polite"></div>
 
       <form id="resourceForm" novalidate>
-        <label for="title">Title</label>
+        <label for="title" class="form-label">Title</label>
         <input id="title" name="title" class="form-control" required minlength="3" maxlength="100">
         <div class="invalid-feedback">Give it a title (3–100 characters).</div>
 
-        <label for="url" class="mt-3">URL</label>
+        <label for="url" class="form-label mt-3">URL</label>
         <input id="url" name="url" type="url" class="form-control" required>
         <div class="invalid-feedback">Enter a link starting with http:// or https://</div>
 
-        <label for="category" class="mt-3">Category</label>
+        <label for="category" class="form-label mt-3">Category</label>
         <select id="category" name="category" class="form-select" required>
           <option value="">Choose…</option>
           <option>HTML</option>
@@ -109,27 +128,36 @@
         </select>
         <div class="invalid-feedback">Choose a category.</div>
 
-        <label for="description" class="mt-3">Description (optional)</label>
+        <label for="description" class="form-label mt-3">Description (optional)</label>
         <textarea id="description" name="description" class="form-control" rows="3" maxlength="300"></textarea>
 
         <button type="submit" class="btn btn-dark mt-3">Add resource</button>
       </form>
     </section>
 
-    <!-- ===== HOW IT WORKS ===== -->
-    <section id="help" class="mt-4">
-      <h2>How it works</h2>
+  </main>
+
+  <!-- ===== HOW IT WORKS (side panel opened from the menu) ===== -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="helpPanel" aria-labelledby="helpPanelTitle">
+    <div class="offcanvas-header">
+      <h2 class="offcanvas-title" id="helpPanelTitle">How it works</h2>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
       <ol>
-        <li>Browse or search the resources.</li>
-        <li>Found something useful? Add it with the form.</li>
+        <li>Browse the resources, or narrow them down with a category button or the search box.</li>
+        <li>Found something useful? Add it with the form. It appears straight away.</li>
         <li>Links open in a new tab.</li>
       </ol>
-    </section>
-  </main>
+    </div>
+  </div>
 
   <!-- ===== FOOTER ===== -->
   <footer class="container py-4 border-top">
-    <p>Student Resource Hub · CW2 group project</p>
+    <p>Student Resource Hub · CW2 group project, CSI_5_WET Web Technologies, London South Bank University.</p>
+    <p>This is a demonstration website developed as an educational exercise.
+      Built with <a href="https://getbootstrap.com/">Bootstrap 5</a>; weather data from
+      <a href="https://open-meteo.com/">Open-Meteo</a>.</p>
   </footer>
 
   <!-- JavaScript files go at the end so the page loads first -->
@@ -138,3 +166,5 @@
   <script src="js/weather.js"></script>
 </body>
 </html>
+```
+
